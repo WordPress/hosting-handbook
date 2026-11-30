@@ -91,9 +91,9 @@ Software | Version at release | Released
 ---- | ---- | ----
 Apache HTTPD | 2.4.71 | 2026-11-11
 nginx | 1.30.8 (stable) / 1.31.10 (mainline) | 2026-11-23 / 2026-11-23
-Angie | 1.12.5 | 2026-11-20
+Angie | 1.12.6 | 2026-11-26
 LiteSpeed Web Server | 6.3.7 | 2026-09-23
-OpenLiteSpeed | 1.9.4 (latest) / 1.8.5 (stable) | 2026-10-24 / 2026-01-08
+OpenLiteSpeed | 1.9.5 (latest) / 1.8.5 (stable) | 2026-11-26 / 2026-01-08
 
 nginx and OpenLiteSpeed each maintain a supported branch that is not their newest release. nginx keeps a stable branch alongside mainline, so 1.30 is the conservative choice. OpenLiteSpeed labels 1.8.x stable and 1.9.x latest, and ships both.
 
