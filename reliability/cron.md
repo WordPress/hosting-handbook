@@ -6,7 +6,7 @@ WordPress uses [WP-Cron](https://developer.wordpress.org/plugins/cron/) to run s
 
 On each request, WordPress checks for due events. If an event is due, WordPress sends a non-blocking loopback request to `wp-cron.php`, which runs the events. A lock (the `doing_cron` transient) stops parallel runs. The lock lasts for `WP_CRON_LOCK_TIMEOUT` seconds (60 by default).
 
-WP-CLI does not always use this lock. WP-CLI 2.12.0 bundles `cron-command` 2.3.2, which does not check `doing_cron`, so `wp cron event run --due-now` can overlap with another cron run. The check was added in [`cron-command` 2.3.5](https://github.com/wp-cli/cron-command/releases/tag/v2.3.5).
+WP-CLI 2.12 and older do not always use this lock. WP-CLI 2.12.0 bundles `cron-command` 2.3.2, which does not check `doing_cron`, so `wp cron event run --due-now` can overlap with another cron run. The check was added in [`cron-command` 2.3.5](https://github.com/wp-cli/cron-command/releases/tag/v2.3.5), and [WP-CLI 3.0](https://github.com/wp-cli/wp-cli/releases/tag/v3.0.0) bundles a version that has it. Update WP-CLI to 3.0 or later on servers that run cron through WP-CLI.
 
 Since WordPress 6.9, WordPress starts this loopback request on the `shutdown` action, after the page is sent. In older versions, the request started before the page was sent, and it increased the Time To First Byte (TTFB).
 
