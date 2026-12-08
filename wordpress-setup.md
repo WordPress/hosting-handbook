@@ -50,7 +50,8 @@ wp core download https://wordpress.org/latest.zip
 wp core verify-checksums
 
 # Create wp-config.php with unique keys and salts. --prompt asks for the database password, so it does not end up in the shell history.
-# WP-CLI prints the full command, including the password, after the prompt, so do not log this output.
+# WP-CLI 2.12 and older print the full command, including the password, after the prompt. WP-CLI 3.0 masks it there,
+# but the prompt does not hide what you type, so do not log this output.
 wp config create --dbname=example_db --dbuser=example_user --dbcharset=utf8mb4 --prompt=dbpass
 
 # Mark the environment and hand WP-Cron over to the system scheduler.
@@ -74,6 +75,6 @@ Then add a system cron job for the site, running as the site's user. Cron runs w
 
 On multisite, this runs only the main site's events. Run it for each site, for example by looping over `wp site list --field=url` and passing each one with `--url`.
 
-[tip]WP-CLI 2.12 and older have a `wp core download` bug ([wp-cli/wp-cli#6320](https://github.com/wp-cli/wp-cli/issues/6320)) that affects WordPress 7.x, which has file names longer than 100 characters. With these versions, `wp core verify-checksums` reports missing files under `wp-includes/php-ai-client/`. The core files are incomplete, not modified, and `wp core download --version=X.X.X --force --skip-content` restores them. Replace `X.X.X` with the version that `wp core version` prints, so the files stay at the installed version.[/tip]
+[tip]WP-CLI 2.12 and older have a `wp core download` bug ([wp-cli/wp-cli#6320](https://github.com/wp-cli/wp-cli/issues/6320)) that affects WordPress 7.x, which has file names longer than 100 characters. WP-CLI 3.0 fixes it. With the older versions, `wp core verify-checksums` reports missing files under `wp-includes/php-ai-client/`. The core files are incomplete, not modified, and `wp core download --version=X.X.X --force --skip-content` restores them. Replace `X.X.X` with the version that `wp core version` prints, so the files stay at the installed version.[/tip]
 
 [info]If you're interested in improving this handbook, check the [GitHub Handbook repo](https://github.com/WordPress/hosting-handbook/), or leave a message in the [#hosting channel](https://wordpress.slack.com/archives/hosting/) of the official [WordPress Slack](https://make.wordpress.org/chat/).[/info]
