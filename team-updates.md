@@ -1,5 +1,5 @@
 # Hosting Team Updates
-The Hosting Team is publishing updates to make.wordpress.org/hosting and https://make.wordpress.org/updates/ with the team activity currently measured in:
+The Hosting Team publishes updates to Make /hosting and Make /updates with the team activity currently measured in:
 
 - Activity on the Hosting Tests
 - GitHub Activities on Hosting Team maintained Repos 
