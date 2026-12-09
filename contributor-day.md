@@ -4,6 +4,8 @@ The Contributor Day is an event, usually parallel to a WordCamp, focused on cont
 
 To participate in a Contributor Day it is only necessary to have a WordPress.org account, and, if possible, access to a Slack team channel.
 
+For quick answers to common questions before or during a Contributor Day, see the [Hosting Team FAQ](https://make.wordpress.org/hosting/handbook/get-involved/faq/).
+
 ## User account
 
 ### WordPress.org user account _(required)_
@@ -29,6 +31,9 @@ Some of the projects are developed through GitHub, so you may need an account.
 **If you already have a GitHub account**, you can [access the Login screen and log in](https://github.com/login).
 
 **If you do not have a user account**, you can [access the Registry of a new account](https://github.com/signup) and follow the steps.
+
+Please create your GitHub account at least one day before the event, because new GitHub accounts have a [24-hour wait](https://make.wordpress.org/hosting/2026/09/30/increased-security-on-hosting-team-repositories/) before they can interact with the Hosting team repositories.
+If you aren't able to do this please let a team rep or table lead know.
 
 #### Sync your WordPress.org and GitHub profile
 
