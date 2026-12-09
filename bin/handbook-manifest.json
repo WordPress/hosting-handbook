@@ -146,6 +146,13 @@
     "parent": null,
     "order": 11
   },
+  "cron": {
+    "title": "WP-Cron and System Cron",
+    "slug": "cron",
+    "markdown_source": "https:\/\/github.com\/wordpress\/hosting-handbook\/blob\/main\/reliability\/cron.md",
+    "parent": "reliability",
+    "order": 1
+  },
   "sustainability": {
     "title": "Sustainability",
     "slug": "sustainability",
@@ -166,5 +173,12 @@
     "markdown_source": "https:\/\/github.com\/wordpress\/hosting-handbook\/blob\/main\/security.md",
     "parent": null,
     "order": 13
+  },
+  "http-headers": {
+    "title": "HTTP Security Headers",
+    "slug": "http-headers",
+    "markdown_source": "https:\/\/github.com\/wordpress\/hosting-handbook\/blob\/main\/security\/http-headers.md",
+    "parent": "security",
+    "order": 1
   }
 }
