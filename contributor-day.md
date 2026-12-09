@@ -34,7 +34,6 @@ Some of the projects are developed through GitHub, so you may need an account.
 
 Please create your GitHub account at least one day before the event, because new GitHub accounts have a [24-hour wait](https://make.wordpress.org/hosting/2026/09/30/increased-security-on-hosting-team-repositories/) before they can interact with the Hosting team repositories.
 If you aren't able to do this please let a team rep or table lead know.
-If you aren't able to do this please let a team rep or table lead know.
 
 #### Sync your WordPress.org and GitHub profile
 
