@@ -1,6 +1,6 @@
 # WordPress 7.2 Server Compatibility
 
-The Hosting Team reviews the compatibility between each WordPress release and the server software it runs on: PHP, MySQL / MariaDB and the web server. This post covers **WordPress 7.2**, scheduled for release on **8 December 2026**.
+The Hosting Team reviews the compatibility between each WordPress release and the server software it runs on: PHP, MySQL / MariaDB and the web server. This post covers **WordPress 7.2**, released on **8 December 2026**.
 
 Previous compatibility articles:
 
@@ -22,7 +22,7 @@ For a new WordPress 7.2 installation, the recommended minimum versions are:
 
 These recommendations are for **new installations**. They favour the most recent compatible versions rather than the oldest ones that still work.
 
-WordPress 7.2 supports PHP 8.6 (see the WordPress and PHP section below), but it is not yet part of the recommendation. PHP 8.6 is released only three weeks before WordPress 7.2, so plugins, themes and server tooling have had little time to catch up.
+WordPress 7.2 supports PHP 8.6 (see the WordPress and PHP section below), but it is not yet part of the recommendation. PHP 8.6 was released only three weeks before WordPress 7.2, so plugins, themes and server tooling have had little time to catch up.
 
 ### Where do the recommendations come from?
 
