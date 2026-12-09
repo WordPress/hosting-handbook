@@ -366,6 +366,21 @@ The goal? To be error-free and have the green light for the perfect configuratio
 
 [alert]Some tests may be skipped, or there may be tests that PHPUnit considers "risky".[/alert]
 
+### When a test fails
+
+It is common to see some failures on the first run. Most of them come from the environment, such as a missing PHP extension or system package. A test can also fail because of a bug in WordPress, often one added by a recent commit. These steps help you tell the two apart.
+
+1. **Read the failure message.** At the end of `php test.php`, PHPUnit lists each failed test as `Class::method`, with the reason and the file and line where it failed. The same details are in `junit.xml`. Some messages already point to the cause; check the [Troubleshooting](#troubleshooting) section below.
+2. **Compare with other hosts.** On the [Host Test Results page](https://make.wordpress.org/hosting/test-results/), open the revision you tested. Each host's report lists its failed tests by name.
+   * If the same test fails for most hosts, the cause is probably in WordPress. If it fails for other hosts only on one PHP or database version, the cause may be in WordPress for that version. These failures are usually fixed in trunk, so check the results for later revisions before reporting it.
+   * If the test fails only on your server, the cause is probably in your environment.
+3. **Check your environment.** Compare `env.json` with the [PHP Extensions and System Packages](https://make.wordpress.org/hosting/handbook/server-environment/#php-extensions) that WordPress uses, and with the report of a host where the same test passes on the same PHP version. Also check the PHP and database versions and the PHP settings, such as `memory_limit`. After a change, run all the steps again, starting with `prepare.php`.
+4. **Ask or report.**
+   * For questions about the environment, ask in the [#hosting channel](https://wordpress.slack.com/archives/hosting/) on WordPress Slack. Include the revision, the names of the failing tests, the failure messages, and the PHP and database versions.
+   * If the failure looks like a bug in WordPress, search [Core Trac](https://core.trac.wordpress.org/search) for the test name first. If there is no ticket, open one as described in [Reporting Bugs](https://make.wordpress.org/core/handbook/testing/reporting-bugs/), with the same details and a note that the tests ran with the phpunit-test-runner.
+
+If a test keeps failing for a reason you already know about, you can leave it out of the run with `WPT_PHPUNIT_ARGS`, as explained in [Skipping tests that fail for a known reason](https://github.com/WordPress/phpunit-test-runner#skipping-tests-that-fail-for-a-known-reason). Tests left out this way are not part of the results you report.
+
 ### Troubleshooting
 
 #### `npm error code EBADDEVENGINES` while preparing the test
