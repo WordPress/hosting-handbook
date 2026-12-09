@@ -42,7 +42,7 @@ The full requirements are documented on the [WordPress Requirements page](https:
 
 The following versions were available as of 15 April 2025. Only stable or security-maintained versions are listed, plus release candidates for information.
 
-- **PHP**: 8.1 (Security Support), 8.2 (Active Support), 8.3 (Active Support), 8.4 (release candidate)
+- **PHP**: 8.1 (Security Support), 8.2 (Security Support), 8.3 (Active Support), 8.4 (Active Support)
 - **MySQL**: 8.0 (LTS), 8.4 (LTS), 9.1
 - **MariaDB**: 10.5 (LTS), 10.6 (LTS), 10.11 (LTS), 11.4 (LTS), 11.5
 - **Apache HTTPD**: 2.4
