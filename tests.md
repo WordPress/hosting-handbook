@@ -99,6 +99,9 @@ The next step will be to configure the environment. To do this, make a copy of t
 cp .env.default .env
 vim .env
 ```
+
+[tip]The Runner also includes two [host tools](https://github.com/WordPress/phpunit-test-runner/tree/master/host-tools): `host-tools/setup.sh` creates `.env` with prompts and tests the database connection, and `host-tools/testrunner.sh` runs the full cycle (update, prepare, test, report and cleanup) in one step, with overlap protection, so cron can call it instead of a script of your own. The manual steps below show what they do.[/tip]
+
 The content (in summary form) can be something like this:
 
 ```bash
@@ -130,8 +133,14 @@ export WPT_PHP_EXECUTABLE=${WPT_PHP_EXECUTABLE-php}
 # (Optionally) define the PHPUnit command execution call. Use if `php phpunit.phar` can't be called directly for some reason.
 export WPT_PHPUNIT_CMD=
 
-# (Optionally) define the command execution to remove the test directory. Use if `rm -r` can't be called directly for some reason.
+# (Optionally) add arguments to the default PHPUnit command, for example to leave out a test that fails for a known reason. Ignored when WPT_PHPUNIT_CMD is set.
+export WPT_PHPUNIT_ARGS=
+
+# (Optionally) define the command execution to remove the test directory. Use if `rm -rf` can't be called directly for some reason. Include the `-f` flag, or removal stops to ask about write-protected files such as git objects.
 export WPT_RM_TEST_DIR_CMD=
+
+# (Optionally) skip dropping the test tables from the database during cleanup. Use if you manage the database yourself and want to keep the tables.
+export WPT_SKIP_DB_CLEANUP=
 
 # (Optionally) choose the WordPress flavor to test. 0 = WordPress (single site), 1 = WordPress Multisite
 export WPT_FLAVOR=0
@@ -281,6 +290,8 @@ Having the tests working, all that remains is to delete all the files that have 
 ```bash
 php cleanup.php
 ```
+
+This also drops the test tables (the ones that start with `WPT_TABLE_PREFIX`) from the database. Without this step, data from a previous run can survive into the next one. Set `WPT_SKIP_DB_CLEANUP` if you manage the database yourself and want to keep the tables.
 
 ### Automating the execution
 
