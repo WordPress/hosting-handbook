@@ -1,10 +1,10 @@
-# Monthly Hosting Team Updates
-The Hosting Team is publishing monthly updates to make.wordpress.org/hosting and https://make.wordpress.org/updates/ with the team activity currently measured in:
+# Hosting Team Updates
+The Hosting Team publishes updates to Make /hosting and Make /updates with the team activity currently measured in:
 
 - Activity on the Hosting Tests
 - GitHub Activities on Hosting Team maintained Repos 
 
-As an example you can view the monthly update for [July 2025](https://make.wordpress.org/hosting/2025/08/07/hosting-team-july-update-aug-7-2025/), which was the first one published.
+As an example you can view the update for [July 2025](https://make.wordpress.org/hosting/2025/08/07/hosting-team-july-update-aug-7-2025/), which was the first one published.
 
 In order to publish those reports you need to have Administrator access to make.wordpress.org/hosting and Editor access to make.wordpress.org/updates.
 
@@ -26,7 +26,7 @@ Follow the readme, create your own .env file and run the script. Once it is fini
 
 ## Publishing on make.wordpress.org
 
-Once the data is collected go ahead and copy the report of last month from the WordPress Backend. Update all the **data and dates** and ask the team for a review before publishing. 
+Once the data is collected go ahead and copy the previous report from the WordPress Backend. Update all the **data and dates** and ask the team for a review before publishing. 
 
 The Crosspost to `/updates` won't include the content of the post. In order to fix this you need to login to make.wordpress.org/updates and edit the post to add the content.
 
