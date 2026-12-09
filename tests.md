@@ -99,6 +99,9 @@ The next step will be to configure the environment. To do this, make a copy of t
 cp .env.default .env
 vim .env
 ```
+
+[tip]The Runner also includes two [host tools](https://github.com/WordPress/phpunit-test-runner/tree/master/host-tools): `host-tools/setup.sh` creates `.env` with prompts and tests the database connection, and `host-tools/testrunner.sh` runs the full cycle (update, prepare, test, report and cleanup) in one step, with overlap protection, so cron can call it instead of a script of your own. The manual steps below show what they do.[/tip]
+
 The content (in summary form) can be something like this:
 
 ```bash
