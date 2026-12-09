@@ -180,5 +180,12 @@
     "markdown_source": "https:\/\/github.com\/wordpress\/hosting-handbook\/blob\/main\/security\/http-headers.md",
     "parent": "security",
     "order": 1
+  },
+  "6-9-compatibility": {
+    "title": "WordPress 6.9 Server Compatibility",
+    "slug": "6-9",
+    "markdown_source": "https:\/\/github.com\/wordpress\/hosting-handbook\/blob\/main\/version\/6-9-compatibility.md",
+    "parent": "version",
+    "order": 0
   }
 }
