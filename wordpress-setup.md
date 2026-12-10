@@ -50,8 +50,8 @@ wp core download https://wordpress.org/latest.zip
 wp core verify-checksums
 
 # Create wp-config.php with unique keys and salts. --prompt asks for the database password, so it does not end up in the shell history.
-# WP-CLI 2.12 and older print the full command, including the password, after the prompt. WP-CLI 3.0 masks it there,
-# but the prompt does not hide what you type, so do not log this output.
+# WP-CLI prints the full command, including the password, after the prompt,
+# and the prompt does not hide what you type, so do not log this output.
 wp config create --dbname=example_db --dbuser=example_user --dbcharset=utf8mb4 --prompt=dbpass
 
 # Mark the environment and hand WP-Cron over to the system scheduler.
