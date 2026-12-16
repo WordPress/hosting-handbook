@@ -480,7 +480,7 @@ These are starting points, not guarantees — actual memory needs scale with the
 
 ## Database
 
-For data storage, WordPress uses systems compatible with MySQL. 
+For data storage, WordPress uses MariaDB or MySQL (systems compatible with MySQL).
 
 ### Officially recommended versions
 
@@ -589,7 +589,8 @@ Previously MariaDB referred to these releases as "short-term releases".
 
 | Version | Release Type | Initial GA Release | Final Release               | EOL Date          |
 |---------|--------------|--------------------|-----------------------------|-------------------|
-| 13.0*   | Rolling      | September 15, 2026 |                             | Q4 2026           |
+| 13.1*   | Rolling      | November 23, 2026  |                             | Q1 2027           |
+| 13.0    | Rolling      | September 15, 2026 | 13.0.2 (September 15, 2026) | Q4 2026           |
 | 12.2    | Rolling      | February 12, 2026  | 12.2.2 (February 12, 2026)  | May 28, 2026      |
 | 12.1    | Rolling      | November 19, 2025  | 12.1.2 (November 19, 2025)  | February 13, 2026 |
 | 12.0    | Rolling      | August 7, 2025     | 12.0.2 (August 7, 2025)     | November 18, 2025 |
@@ -609,7 +610,7 @@ Previously MariaDB referred to these releases as "short-term releases".
 
 ### Other MySQL servers
 
-While WordPress does not regularly test against these MySQL servers, they are known to perform well.
+While WordPress does not regularly test against these MySQL-compatible servers, they are known to perform well.
 
 - [Percona MySQL Server](https://www.percona.com/mysql/)
 - [Amazon Aurora](https://aws.amazon.com/rds/aurora/)
