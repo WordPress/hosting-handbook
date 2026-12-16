@@ -101,7 +101,7 @@ https://developer.wordpress.org/cli/commands/core/
 Goals:
 - WordPress: upgrade to WordPress 6.2
 - PHP: upgrade to PHP 7.4
-- SQL: upgrade to MySQL 8.0 / MariaDB 10.11
+- SQL: upgrade to MariaDB 10.11 LTS, or MySQL 8.0 as an intermediate step (MySQL 8.0 reached EOL on April 30, 2026; upgrade to MySQL 8.4 LTS or newer in the final step)
 
 Losses:
 - Content: none
@@ -190,7 +190,7 @@ Proceed next to WordPress 5.3 upgrade.
 Goals:
 - WordPress: upgrade to WordPress 5.3
 - PHP: upgrade to PHP 7.4
-- SQL: upgrade to MySQL 8.0 / MariaDB 10.3
+- SQL: upgrade to MySQL 8.0 / MariaDB 10.3 (intermediate EOL targets; upgrade to a supported LTS version after reaching WordPress 6.3+)
 
 Losses:
 - Content: none
@@ -206,7 +206,7 @@ Follow the same cleanup steps:
 - Deactivate plugins  
 - Replace core with WordPress 5.3  
 
-Then upgrade PHP to 7.4 and SQL to MySQL 8.0 / MariaDB 10.3.
+Then upgrade PHP to 7.4 and SQL to MySQL 8.0 / MariaDB 10.3 for this intermediate hop.
 
 ---
 
@@ -215,7 +215,7 @@ Then upgrade PHP to 7.4 and SQL to MySQL 8.0 / MariaDB 10.3.
 Goals:
 - WordPress: upgrade to WordPress 6.2
 - PHP: upgrade to PHP 7.4
-- SQL: upgrade to MySQL 8.0 LTS / MariaDB 10.11 LTS
+- SQL: upgrade to MariaDB 10.11 LTS, or MySQL 8.0 as an intermediate step (MySQL 8.0 was not an LTS release and reached EOL on April 30, 2026; upgrade to MySQL 8.4 LTS or newer in the next step)
 
 Losses:
 - Content: none
@@ -231,7 +231,7 @@ Upgrade normally. Everything should work.
 Goals:
 - WordPress: upgrade to WordPress 7.2
 - PHP: upgrade to PHP 8.5
-- SQL: upgrade to MySQL 8.4 LTS / MariaDB 11.4 LTS
+- SQL: upgrade to MySQL 8.4 LTS (or 9.7 LTS) / MariaDB 11.4 LTS (or 10.11, 11.8, or 12.3 LTS)
 
 Losses:
 - Content: none
