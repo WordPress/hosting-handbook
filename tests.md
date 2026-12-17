@@ -327,7 +327,10 @@ fi
 
 mkdir -p "$LOCK_DIR" || exit 1
 exec 9>"$LOCK_FILE"
-flock 9 || exit 1
+flock -w 3600 9 || {
+	echo "Another WordPress test runner job held the lock for an hour, skipping this run." >&2
+	exit 1
+}
 
 cd "$RUNNER_DIR" || exit 1
 git pull --ff-only || exit $?
@@ -372,6 +375,10 @@ chmod 600 /home/wptestrunner/phpunit-test-runner/.env
 
 #### Testing multiple PHP versions
 
+This setup is for hosts that write their own script instead of using `host-tools/testrunner.sh`.
+
+Use a dedicated test database. The runner drops and recreates tables, so never share this database with a real site.
+
 Use one configuration file per PHP version. Each configuration should set a unique preparation directory, test directory, table prefix, and PHP executable. This prevents one run from overwriting another run's files or database tables.
 
 For example, keep common database and reporting credentials in the runner's `.env` file, then create `/home/wptestrunner/config/php-8.2.env`:
@@ -414,7 +421,7 @@ After confirming that the script works, schedule it with cron or another job run
 15 */6 * * * /home/wptestrunner/run-wordpress-tests.sh /home/wptestrunner/config/php-8.3.env >> /home/wptestrunner/logs/php-8.3.log 2>&1
 ```
 
-The global lock serializes all runs. This is important because each job updates and executes files from the same runner checkout. Staggering the start times avoids unnecessarily queuing both jobs after the same cron event.
+The global lock serializes all runs. This is important because each job updates and executes files from the same runner checkout. Staggering the start times avoids unnecessarily queuing both jobs after the same cron event. A run that waits more than one hour for the lock is skipped, so increase the `flock` timeout if your test runs take longer.
 
 ### Improving the configuration
 
