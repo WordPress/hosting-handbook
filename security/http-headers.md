@@ -59,7 +59,7 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
 ## More information
 
-- [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/)
+- [OWASP Secure Headers Project](https://owasp.org/projects/secure-headers-project)
 - [Strict-Transport-Security](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security) (MDN)
 - [Content-Security-Policy-Report-Only](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only) (MDN)
 - [Nginx `add_header`](https://nginx.org/en/docs/http/ngx_http_headers_module.html)
