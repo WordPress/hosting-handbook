@@ -6,6 +6,7 @@ Although WordPress can work in almost any environment, some environments are mor
 
 Quick recommendations:
 
+- [WordPress 7.2 Server Compatibility](https://make.wordpress.org/hosting/handbook/compatibility/version/7-2/)
 - [WordPress 7.1 Server Compatibility](https://make.wordpress.org/hosting/handbook/compatibility/version/7-1/)
 - [WordPress 7.0 Server Compatibility](https://make.wordpress.org/hosting/handbook/compatibility/version/7-0/)
 - [WordPress 6.9 Server Compatibility](https://make.wordpress.org/hosting/2026/05/27/wordpress-6-9-server-compatibility/)
@@ -45,7 +46,7 @@ WordPress supports many versions of PHP, some even obsolete ([See PHP Compatibil
 
 ### WordPress versions
 
-Below are details on specific WordPress versions, PHP compatibility for that version and development tickets related to PHP compatibility at the time of release. Tickets related to PHP compatibility can be found at any time by [Searching WordPress Trac](https://core.trac.wordpress.org/query?status=accepted&status=assigned&status=closed&status=new&status=reopened&status=reviewing&keywords=~php&keywords=~php80&keywords=~php81&keywords=~php82&keywords=~php83&keywords=~php84&keywords=~php85&milestone=6.9&milestone=7.0&milestone=7.1&milestone=Future+Release&group=resolution&col=id&col=summary&col=owner&col=type&col=priority&col=component&col=version&order=priority).
+Below are details on specific WordPress versions, PHP compatibility for that version and development tickets related to PHP compatibility at the time of release. Tickets related to PHP compatibility can be found at any time by [Searching WordPress Trac](https://core.trac.wordpress.org/query?status=accepted&status=assigned&status=closed&status=new&status=reopened&status=reviewing&keywords=~php&keywords=~php80&keywords=~php81&keywords=~php82&keywords=~php83&keywords=~php84&keywords=~php85&keywords=~php86&milestone=6.9&milestone=7.0&milestone=7.1&milestone=7.2&milestone=Future+Release&group=resolution&col=id&col=summary&col=owner&col=type&col=priority&col=component&col=version&order=priority).
 
 The Core team retired the ["compatible with exceptions" label in April 2025](https://make.wordpress.org/core/2025/04/09/php-8-support-clarification/) and the ["beta support" label in May 2026](https://make.wordpress.org/core/2026/05/22/php-support-clarification-2026/). Both labels were removed retroactively from all WordPress versions.
 
@@ -56,6 +57,32 @@ The Core team retired the ["compatible with exceptions" label in April 2025](htt
 - PHP 8.5 is in active support and is fully supported by WordPress 6.9 and later.
 - PHP 8.3 moved to security-only support on 31 December 2025, and PHP 8.2 reaches end of life on 31 December 2026. Plan migrations for sites still on those versions.
 - Hosts should test their full stack before making a new PHP version the default for production environments.
+
+#### WordPress 7.2
+
+- [PHP 8.2](https://www.php.net/ChangeLog-8.php#PHP_8_2) (Security Support)
+- [PHP 8.3](https://www.php.net/ChangeLog-8.php#PHP_8_3) (Security Support)
+- [PHP 8.4](https://www.php.net/ChangeLog-8.php#PHP_8_4) (Active Support)
+- [PHP 8.5](https://www.php.net/ChangeLog-8.php#PHP_8_5) (Active Support)
+- [PHP 8.6](https://www.php.net/ChangeLog-8.php#PHP_8_6) (Active Support)
+
+_IMPORTANT: WordPress 7.2 requires PHP 7.4 or later, unchanged from WordPress 7.0._
+
+_IMPORTANT: WordPress 7.2 is **fully compatible** with PHP 7.4 (1), 8.0 (1), 8.1 (1), 8.2, 8.3, 8.4, 8.5 and 8.6._
+
+_(1) These PHP versions are end-of-life and are supported by WordPress for backward compatibility only. Use of supported PHP versions is strongly recommended._
+
+_PHP 8.6 was released on 19 November 2026. WordPress 7.2 is the first version to officially support it ([#66648](https://core.trac.wordpress.org/ticket/66648))._
+
+- Other PHP Related Tickets
+  - [#65904](https://core.trac.wordpress.org/ticket/65904): Build/Test Tools: Run PHPUnit tests against PHP 8.6. _NOTE: Closed / Fixed._
+  - [#66137](https://core.trac.wordpress.org/ticket/66137): Tests: Replace deprecated `mb_split()` with `preg_split()`. _NOTE: Closed / Fixed. PHP 8.6 deprecates all `mbstring` regular expression functions._
+  - [#66648](https://core.trac.wordpress.org/ticket/66648): General: Officially declare support for PHP 8.6. _NOTE: Closed / Fixed._
+  - [#66419](https://core.trac.wordpress.org/ticket/66419): Upload: Accept both valid MIME types reported for TrueType fonts. _NOTE: Closed / Fixed. Font Library `.ttf` uploads failed when libmagic 5.47 or newer, including the version bundled with PHP 8.6, reported `font/ttf`._
+  - [#65965](https://core.trac.wordpress.org/ticket/65965): Code Modernization: Replace `socket_set_timeout()` usage in the Snoopy library, deprecated in PHP 8.5. _NOTE: Closed / Fixed._
+  - [#65773](https://core.trac.wordpress.org/ticket/65773): Code Modernization: Use `array_key_first()` for an array's first key. _NOTE: Closed / Fixed._
+  - [#65818](https://core.trac.wordpress.org/ticket/65818): Code modernization work for the 7.2 cycle, including adoption of `array_find()`, `array_find_key()`, `array_any()`, `array_all()` and `is_iterable()`.
+  - [#65823](https://core.trac.wordpress.org/ticket/65823): Adoption of the null coalescing assignment operator (`??=`) for default values.
 
 #### WordPress 7.1
 
@@ -324,8 +351,6 @@ _Related PHP compatibility tickets_
 PHP 8.2 and PHP 8.3 are maintained by the PHP Community as _Security fix only_, starting 2024-12-31 and 2025-12-31 respectively. Keeping your PHP to the latest stable version is important for WordPress speed and security.
 
 Versions prior to PHP 8.2 are not maintained by the PHP Community, although they may receive security updates from operating systems distributions.
-
-_Known issue (October 2026): PHP 8.4.27 and 8.5.12, the [21 October 2026 security releases](https://www.php.net/archive/2026.php#2026-10-21-5), have a regression that can crash PHP when the garbage collector frees a SimpleXML object whose properties were read as a whole, for example with `get_object_vars()`, an `(array)` cast or `json_encode()` ([php/php-src#24488](https://github.com/php/php-src/issues/24488)). PHP-FPM logs that a child exited on a signal, such as `exited on signal 6 (SIGABRT)`; the `zend_mm_heap corrupted` message is logged only when the pool sets `catch_workers_output = yes`. The fix is committed upstream and will be in PHP 8.4.28 and 8.5.13. Do not downgrade to avoid the crash: 8.4.26, 8.5.11 and earlier are affected by the vulnerabilities those releases fix. If an affected site's code runs on PHP 8.3, PHP 8.3.36 includes the fixes for those vulnerabilities and does not have the regression. This note will be removed once the fixed releases are available._
 
 End-of-life PHP versions:
 

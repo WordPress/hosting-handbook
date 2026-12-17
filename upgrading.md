@@ -108,7 +108,7 @@ Losses:
 - Plugins: all
 - Themes: all
 
-These are the oldest versions of WordPress and the ones that have not been supported for years. In general, you have to assume some losses, although not of the contents, but probably of some functionality on themes and plugins.
+These are the oldest versions of WordPress and the ones that have not been supported for years. In general, some losses can be assumed, although not of the contents, but probably of some functionality on themes and plugins.
 
 Considering that the goal is to keep the contents and assuming the loss of the rest of the elements, there are some steps.
 
@@ -226,11 +226,11 @@ Upgrade normally. Everything should work.
 
 ---
 
-## WordPress 6.3 - 7.1
+## WordPress 6.3 - 7.2
 
 Goals:
-- WordPress: upgrade to WordPress 7.1
-- PHP: upgrade to PHP 8.4
+- WordPress: upgrade to WordPress 7.2
+- PHP: upgrade to PHP 8.5
 - SQL: upgrade to MySQL 8.4 LTS / MariaDB 11.4 LTS
 
 Losses:
