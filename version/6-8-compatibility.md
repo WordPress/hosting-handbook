@@ -8,9 +8,9 @@ Previous compatibility articles:
 
 - [WordPress 6.7 Server Compatibility](https://make.wordpress.org/hosting/2024/11/05/wordpress-6-7-server-compatibility/)
 - [WordPress 6.6 Server Compatibility](https://make.wordpress.org/hosting/2024/07/10/wordpress-6-6-server-compatibility/)
-- [WordPress 6.5 Server Compatibility](https://make.wordpress.org/hosting/2024/03/20/wordpress-6-5-server-compatibility/)
-- [WordPress 6.4 Server Compatibility](https://make.wordpress.org/hosting/2023/11/02/wordpress-6-4-server-compatibility/)
-- [WordPress 6.3 Server Compatibility](https://make.wordpress.org/hosting/2023/08/03/wordpress-6-3-server-compatibility/)
+- [WordPress 6.5 PHP Compatibility](https://make.wordpress.org/hosting/2024/04/05/wordpress-6-5-php-compatibility/)
+- [WordPress 6.4 PHP Compatibility](https://make.wordpress.org/hosting/2023/11/16/wordpress-6-4-php-compatibility/)
+- [WordPress 6.3 PHP Compatibility](https://make.wordpress.org/hosting/2023/10/11/wordpress-6-3-php-compatibility/)
 
 This page focuses on new installations and on the best strategy for upgrading. It is not a discussion of how far backward compatibility reaches.
 
@@ -43,8 +43,8 @@ The full requirements are documented on the [WordPress Requirements page](https:
 The following versions were available as of 15 April 2025. Only stable or security-maintained versions are listed, plus release candidates for information.
 
 - **PHP**: 8.1 (Security Support), 8.2 (Security Support), 8.3 (Active Support), 8.4 (Active Support)
-- **MySQL**: 8.0 (LTS), 8.4 (LTS), 9.1
-- **MariaDB**: 10.5 (LTS), 10.6 (LTS), 10.11 (LTS), 11.4 (LTS), 11.5
+- **MySQL**: 8.0 (LTS), 8.4 (LTS), 9.3
+- **MariaDB**: 10.5 (LTS), 10.6 (LTS), 10.11 (LTS), 11.4 (LTS), 11.7
 - **Apache HTTPD**: 2.4
 - **nginx**: 1.26, 1.27
 - **LiteSpeed Web Server Enterprise**: 6.2.x, 6.3.x
