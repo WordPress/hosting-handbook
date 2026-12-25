@@ -89,7 +89,7 @@ Set `--version` to the version the site is on, as shown by `wp core version`, or
 
 ### Older installations
 
-The current WP-CLI release does not run on the PHP versions that ship with the oldest WordPress installations. Earlier WP-CLI releases remain available as Phar downloads on the [WP-CLI releases page](https://github.com/wp-cli/wp-cli/releases), and the manual steps in each section below work without WP-CLI.
+The current WP-CLI release requires [PHP 7.2.24 or later](https://make.wordpress.org/cli/handbook/guides/installing/#requirements) for the PHP binary used to run it. Earlier WP-CLI releases remain available as Phar downloads on the [WP-CLI releases page](https://github.com/wp-cli/wp-cli/releases), and the manual steps in each section below work without WP-CLI.
 
 For the latest and complete list of `wp core` commands and options, please refer to the official WP-CLI documentation:
 
@@ -142,7 +142,7 @@ Losses:
 
 WordPress Versions <= 4.0 are compatible with PHP versions that are hardly available today. They can range from PHP 5.2 (or even earlier) to PHP 5.5.
 
-WP-CLI does not work below PHP 5.6.20, so this update must be manual.
+PHP 5.6.20+ is the intermediate upgrade target for this step, not the minimum PHP version required by the current WP-CLI release. Follow the manual upgrade steps below for these legacy WordPress installations.
 
 Follow these steps:
 - Back up everything
